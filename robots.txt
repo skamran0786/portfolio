@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://mohdkamransiddique.vercel.app/sitemap.xml
