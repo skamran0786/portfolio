@@ -34,12 +34,12 @@
             if (themeColor) themeColor.setAttribute('content', isDark ? '#121820' : '#ffffff');
         })();
     </script>
-    <link rel="stylesheet" href="style.css?v=20261218b">
+    <link rel="stylesheet" href="style.css?v=20261218c">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
-    <script src="script.js?v=20261218b" defer></script>
+    <script src="script.js?v=20261218c" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -48,7 +48,7 @@
         <div class="container header-inner">
             <a class="brand" href="#home" aria-label="Mohd Kamran Siddiquee, home">
                 <img src="logo.svg?v=c7c565ec4078" width="44" height="44" alt="">
-                <span>Kamran<span class="brand-dot">.</span></span>
+                <span>Mohd Kamran Siddiquee<span class="brand-dot">.</span></span>
             </a>
 
             <nav class="primary-nav" aria-label="Primary navigation">
@@ -178,6 +178,12 @@
                             </div>
                         </div>
                         <form class="tool-form" id="cctv-form" novalidate>
+                            <div class="tool-presets" role="group" aria-label="Quick presets">
+                                <span class="tool-presets-label">Quick presets</span>
+                                <button class="preset-button" type="button" data-cameras="4" data-resolution="4">4-Cam 1080p</button>
+                                <button class="preset-button" type="button" data-cameras="8" data-resolution="4">8-Cam 1080p</button>
+                                <button class="preset-button" type="button" data-cameras="16" data-resolution="6">16-Cam 4MP</button>
+                            </div>
                             <div class="form-row">
                                 <div class="form-group">
                                     <label for="cctv-cameras">Cameras</label>
@@ -216,10 +222,11 @@
                                     <input type="number" id="cctv-days" name="days" min="1" max="365" step="1" value="14" inputmode="numeric" required>
                                 </div>
                             </div>
-                            <p class="tool-note">Default bitrates are typical estimates — change the bitrate to match your camera's specification.</p>
+                            <p class="tool-note">Default bitrates are typical estimates — change the bitrate to match your camera's specification. Real-world H.265 compression varies by camera and scene, and drives lose some capacity to formatting and filesystem overhead.</p>
                             <button class="button button-primary" type="submit">Calculate storage <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                             <p class="tool-status" id="cctv-status" role="status" aria-live="polite"></p>
                             <div class="tool-result" id="cctv-result" hidden></div>
+                            <button class="copy-button" type="button" id="cctv-copy" hidden>Copy result</button>
                         </form>
                     </article>
 
@@ -232,6 +239,12 @@
                             </div>
                         </div>
                         <form class="tool-form" id="subnet-form" novalidate>
+                            <div class="tool-presets" role="group" aria-label="Quick prefixes">
+                                <span class="tool-presets-label">Quick prefixes</span>
+                                <button class="preset-button" type="button" data-prefix="24">/24</button>
+                                <button class="preset-button" type="button" data-prefix="26">/26</button>
+                                <button class="preset-button" type="button" data-prefix="30">/30</button>
+                            </div>
                             <div class="form-row">
                                 <div class="form-group">
                                     <label for="subnet-ip">IPv4 address</label>
@@ -246,6 +259,7 @@
                             <button class="button button-primary" type="submit">Calculate subnet <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                             <p class="tool-status" id="subnet-status" role="status" aria-live="polite"></p>
                             <div class="tool-result" id="subnet-result" hidden></div>
+                            <button class="copy-button" type="button" id="subnet-copy" hidden>Copy result</button>
                         </form>
                     </article>
                 </div>
@@ -278,21 +292,28 @@
                     <article class="project-item">
                         <p class="project-index">01</p>
                         <div class="project-body">
-                            <p class="project-category">PERSONAL WEBSITE</p>
-                            <h3>Personal Portfolio Website</h3>
-                            <p>A responsive portfolio built to present my IT support and web development services, technical skills, and contact details.</p>
-                            <ul class="tag-list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive Design</li></ul>
-                            <div class="project-links"><a class="text-link" href="https://mohdkamransiddique.vercel.app/" target="_blank" rel="noopener noreferrer">View live site <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+                            <p class="project-category">WEB APP · SERVICE BUSINESSES</p>
+                            <h3>QuoteFlow</h3>
+                            <dl class="project-brief">
+                                <div><dt>Problem</dt><dd>Service businesses often build quotations and invoices by hand, which is slow and easy to get wrong.</dd></div>
+                                <div><dt>Solution</dt><dd>A browser-based quotation and invoice generator with multiple templates, GST on/off toggles, and one-click PDF export.</dd></div>
+                                <div><dt>Stack</dt><dd>HTML5, CSS3, JavaScript</dd></div>
+                                <div><dt>Purpose</dt><dd>Lets a small service business produce consistent, professional quotes and invoices without extra software.</dd></div>
+                            </dl>
                         </div>
                     </article>
                     <article class="project-item">
                         <p class="project-index">02</p>
                         <div class="project-body">
-                            <p class="project-category">BUSINESS WEBSITE CONCEPT</p>
+                            <p class="project-category">LIVE BUSINESS WEBSITE</p>
                             <h3>SecureView Solutions</h3>
-                            <p>A website concept for a security and surveillance business, presenting CCTV, networking, and IT support services.</p>
-                            <ul class="tag-list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive Design</li></ul>
-                            <div class="project-links"><a class="text-link" href="https://secureviewsolutions.netlify.app/" target="_blank" rel="noopener noreferrer">View live concept <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+                            <dl class="project-brief">
+                                <div><dt>Problem</dt><dd>A security and surveillance business needed a credible online presence to present its services and win enquiries.</dd></div>
+                                <div><dt>Solution</dt><dd>A live business website covering CCTV, biometric and access control, networking, and IT services across Mumbai, Thane, Navi Mumbai, and Panvel, migrated to Cloudflare.</dd></div>
+                                <div><dt>Stack</dt><dd>HTML5, CSS3, JavaScript, Cloudflare</dd></div>
+                                <div><dt>Purpose</dt><dd>Gives the business a fast, dependable site for service information and customer enquiries.</dd></div>
+                            </dl>
+                            <div class="project-links"><a class="text-link" href="https://secureviewsolutions.in/" target="_blank" rel="noopener noreferrer">Visit live site <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
                         </div>
                     </article>
                     <article class="project-item">
@@ -300,8 +321,12 @@
                         <div class="project-body">
                             <p class="project-category">PERSONAL FINANCE APP</p>
                             <h3>Smart Expense Tracker</h3>
-                            <p>A responsive personal-finance dashboard for monthly cash flow, category budgets, savings goals, and data exports. Data is stored locally in the browser.</p>
-                            <ul class="tag-list"><li>React</li><li>TypeScript</li><li>Vite</li><li>Recharts</li><li>CSS</li></ul>
+                            <dl class="project-brief">
+                                <div><dt>Problem</dt><dd>Monthly spending and budgets are easy to lose track of when they live in scattered notes or spreadsheets.</dd></div>
+                                <div><dt>Solution</dt><dd>A responsive personal-finance dashboard for monthly cash flow, category budgets, savings goals, and data exports, with data stored locally in the browser.</dd></div>
+                                <div><dt>Stack</dt><dd>React, TypeScript, Vite, Recharts, CSS</dd></div>
+                                <div><dt>Purpose</dt><dd>A single place to review cash flow and stay within budget.</dd></div>
+                            </dl>
                             <div class="project-links"><a class="text-link" href="https://github.com/skamran0786/smart-expense-tracker" target="_blank" rel="noopener noreferrer">View GitHub repository <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
                         </div>
                     </article>
@@ -310,8 +335,12 @@
                         <div class="project-body">
                             <p class="project-category">FITNESS WEBSITE DEMO</p>
                             <h3>Minnat Vigour GYM Website</h3>
-                            <p>A responsive front-end website project for Minnat Vigour GYM, with fitness information, membership calls to action, and contact links.</p>
-                            <ul class="tag-list"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Tailwind CSS</li><li>AOS</li><li>Lucide</li></ul>
+                            <dl class="project-brief">
+                                <div><dt>Problem</dt><dd>A gym needed a clear online presence to share its facilities, membership options, and contact details.</dd></div>
+                                <div><dt>Solution</dt><dd>A responsive front-end website for Minnat Vigour GYM with fitness information, membership calls to action, and contact links.</dd></div>
+                                <div><dt>Stack</dt><dd>HTML5, CSS3, JavaScript, Tailwind CSS, AOS, Lucide</dd></div>
+                                <div><dt>Purpose</dt><dd>Demonstrates a complete, responsive front-end build for a real local business brief.</dd></div>
+                            </dl>
                             <div class="project-links"><a class="text-link" href="https://github.com/skamran0786/GYM-WEB" target="_blank" rel="noopener noreferrer">View GitHub repository <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a class="text-link" href="https://gym-web-kappa-eight.vercel.app/" target="_blank" rel="noopener noreferrer">View live demo <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
                         </div>
                     </article>
@@ -326,7 +355,7 @@
                     <h2 id="experience-title">Experience &amp; <span>practice.</span></h2>
                 </div>
                 <div class="experience-list" data-reveal>
-                    <article class="experience-item"><p class="experience-date">APPRENTICESHIP</p><div><h3>Business Associate</h3><p class="experience-place">Altruist Technologies Pvt. Ltd. <span>·</span> Navi Mumbai, Maharashtra</p><p>Worked in a professional environment while developing communication, process-handling, customer interaction, and workplace skills.</p></div></article>
+                    <article class="experience-item"><p class="experience-date">APPRENTICESHIP</p><div><h3>Business Associate</h3><p class="experience-place">Altruist Technologies Pvt. Ltd. <span>·</span> Navi Mumbai, Maharashtra</p><p>Handled customer support calls, followed defined process and quality standards, and kept communication with clients clear and professional.</p></div></article>
                     <article class="experience-item"><p class="experience-date">INDEPENDENT WORK</p><div><h3>Technical &amp; Personal Projects</h3><p>Independent practice across website development, WordPress, IT troubleshooting, CCTV systems, networking, website optimization, and digital solutions.</p></div></article>
                 </div>
             </div>
@@ -343,6 +372,7 @@
                     <div class="contact-details">
                         <h3>Get in touch</h3>
                         <p>Choose the best way to reach me. I’m open to full-time opportunities, freelance projects, website work, technical support roles, and collaborations.</p>
+                        <div class="contact-note"><i class="fas fa-location-dot" aria-hidden="true"></i><span>Serving Mumbai, Thane, Navi Mumbai &amp; Panvel • Typical response within 24 hours.</span></div>
                         <a class="contact-method" href="mailto:skamran0786@yahoo.com"><span><i class="fas fa-envelope" aria-hidden="true"></i></span><span><small>Email</small><strong>skamran0786@yahoo.com</strong></span><i class="fas fa-arrow-up-right-from-square method-arrow" aria-hidden="true"></i></a>
                         <a class="contact-method" href="tel:+919136729371"><span><i class="fas fa-phone" aria-hidden="true"></i></span><span><small>Phone</small><strong>+91 9136729371</strong></span><i class="fas fa-arrow-up-right-from-square method-arrow" aria-hidden="true"></i></a>
                         <div class="contact-method"><span><i class="fas fa-location-dot" aria-hidden="true"></i></span><span><small>Location</small><strong>Mumbai, Maharashtra, India</strong></span></div>
@@ -352,14 +382,14 @@
                         <a class="social-link" href="https://www.instagram.com/skamran0786/" target="_blank" rel="noopener noreferrer" aria-label="Visit my Instagram profile"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
                     </div>
                     <div class="contact-form-wrap">
-                        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
                             <input type="hidden" name="access_key" value="ad0c3fe3-08ee-4ff7-b710-4b28eddeb59a">
                             <div class="form-row">
-                                <div class="form-group"><label for="name">Your name</label><input type="text" id="name" name="name" autocomplete="name" placeholder="Your name" required></div>
-                                <div class="form-group"><label for="email">Your email</label><input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required></div>
+                                <div class="form-group"><label for="name">Your name</label><input type="text" id="name" name="name" autocomplete="name" placeholder="Your name" required aria-describedby="name-error"><p class="field-error" id="name-error" role="alert" hidden></p></div>
+                                <div class="form-group"><label for="email">Your email</label><input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="email-error"><p class="field-error" id="email-error" role="alert" hidden></p></div>
                             </div>
-                            <div class="form-group"><label for="subject">Subject</label><input type="text" id="subject" name="subject" placeholder="What would you like to discuss?" required></div>
-                            <div class="form-group"><label for="message">Message</label><textarea id="message" name="message" rows="5" placeholder="Tell me a little about it..." required></textarea></div>
+                            <div class="form-group"><label for="subject">Subject</label><input type="text" id="subject" name="subject" placeholder="What would you like to discuss?" required aria-describedby="subject-error"><p class="field-error" id="subject-error" role="alert" hidden></p></div>
+                            <div class="form-group"><label for="message">Message</label><textarea id="message" name="message" rows="5" placeholder="Tell me a little about it..." required aria-describedby="message-error"></textarea><p class="field-error" id="message-error" role="alert" hidden></p></div>
                             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
                             <button class="button button-primary submit-button" type="submit">Send Message <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
                         </form>

@@ -122,12 +122,112 @@
         revealItems.forEach(item => observer.observe(item));
     }
 
+    async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            try {
+                await navigator.clipboard.writeText(text);
+                return true;
+            } catch (error) {
+                /* fall back to the legacy method below */
+            }
+        }
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.top = '-1000px';
+        document.body.appendChild(area);
+        area.select();
+        let copied = false;
+        try {
+            copied = document.execCommand('copy');
+        } catch (error) {
+            copied = false;
+        }
+        document.body.removeChild(area);
+        return copied;
+    }
+
+    function buildResultText(resultElement, title) {
+        const lines = [title];
+        resultElement.querySelectorAll('.result-list > div').forEach(row => {
+            const label = row.querySelector('dt');
+            const value = row.querySelector('dd');
+            if (label && value) lines.push(`${label.textContent.trim()}: ${value.textContent.trim()}`);
+        });
+        return lines.join('\n');
+    }
+
+    function flashCopyLabel(button) {
+        button.textContent = 'Copied';
+        window.setTimeout(() => { button.textContent = 'Copy result'; }, 1600);
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const requiredFieldLabels = {
+        name: 'your name',
+        email: 'your email address',
+        subject: 'a subject',
+        message: 'a message'
+    };
+
     function initializeContactForm() {
         if (!contactForm || !formStatus || !successMessage) return;
 
+        const fields = [...contactForm.querySelectorAll('input[name], textarea[name]')]
+            .filter(field => field.required);
+
+        function setFieldError(field, message) {
+            const error = document.getElementById(`${field.id}-error`);
+            if (!error) return;
+            error.textContent = message;
+            error.hidden = false;
+            field.setAttribute('aria-invalid', 'true');
+        }
+
+        function clearFieldError(field) {
+            const error = document.getElementById(`${field.id}-error`);
+            if (error) {
+                error.textContent = '';
+                error.hidden = true;
+            }
+            field.removeAttribute('aria-invalid');
+        }
+
+        function validateField(field) {
+            const value = field.value.trim();
+            if (!value) {
+                setFieldError(field, `Please enter ${requiredFieldLabels[field.id] || 'this field'}.`);
+                return false;
+            }
+            if (field.type === 'email' && !emailPattern.test(value)) {
+                setFieldError(field, 'Please enter a valid email address, for example you@example.com.');
+                return false;
+            }
+            clearFieldError(field);
+            return true;
+        }
+
+        fields.forEach(field => field.addEventListener('input', () => {
+            if (field.getAttribute('aria-invalid') === 'true') validateField(field);
+        }));
+
         contactForm.addEventListener('submit', async event => {
             event.preventDefault();
-            if (!contactForm.reportValidity()) return;
+
+            let firstInvalid = null;
+            fields.forEach(field => {
+                if (!validateField(field) && !firstInvalid) firstInvalid = field;
+            });
+
+            if (firstInvalid) {
+                formStatus.dataset.state = 'error';
+                formStatus.setAttribute('role', 'alert');
+                formStatus.setAttribute('aria-live', 'assertive');
+                formStatus.textContent = 'Please correct the highlighted fields and try again.';
+                firstInvalid.focus();
+                return;
+            }
 
             const submitButton = contactForm.querySelector('[type="submit"]');
             if (!submitButton || submitButton.disabled) return;
@@ -181,6 +281,9 @@
         const status = document.getElementById('cctv-status');
         if (!form || !result || !status) return;
 
+        const copyButton = document.getElementById('cctv-copy');
+        const presetButtons = [...form.querySelectorAll('.preset-button[data-cameras]')];
+
         const resolutionInput = form.elements.resolution;
         const codecInput = form.elements.codec;
         const bitrateInput = form.elements.bitrate;
@@ -224,6 +327,7 @@
             result.textContent = '';
             status.textContent = '';
             delete status.dataset.state;
+            if (copyButton) copyButton.hidden = true;
         }
 
         function fail(message, showErrors) {
@@ -270,6 +374,10 @@
             result.hidden = false;
             status.textContent = '';
             delete status.dataset.state;
+            if (copyButton) {
+                copyButton.hidden = false;
+                copyButton.textContent = 'Copy result';
+            }
         }
 
         function handleLiveUpdate(event) {
@@ -285,6 +393,20 @@
             event.preventDefault();
             calculate(true);
         });
+
+        presetButtons.forEach(button => button.addEventListener('click', () => {
+            form.elements.cameras.value = button.dataset.cameras;
+            resolutionInput.value = button.dataset.resolution;
+            syncBitrate();
+            calculate(false);
+        }));
+
+        copyButton?.addEventListener('click', async () => {
+            if (result.hidden) return;
+            if (await copyText(buildResultText(result, 'CCTV Storage Calculator'))) {
+                flashCopyLabel(copyButton);
+            }
+        });
     }
 
     function initializeSubnetCalculator() {
@@ -293,6 +415,8 @@
         const status = document.getElementById('subnet-status');
         if (!form || !result || !status) return;
 
+        const copyButton = document.getElementById('subnet-copy');
+        const presetButtons = [...form.querySelectorAll('.preset-button[data-prefix]')];
         const ipInput = form.elements.ip;
         const prefixInput = form.elements.prefix;
 
@@ -332,6 +456,7 @@
             result.textContent = '';
             status.textContent = '';
             delete status.dataset.state;
+            if (copyButton) copyButton.hidden = true;
         }
 
         function fail(message, showErrors) {
@@ -377,12 +502,28 @@
             result.hidden = false;
             status.textContent = '';
             delete status.dataset.state;
+            if (copyButton) {
+                copyButton.hidden = false;
+                copyButton.textContent = 'Copy result';
+            }
         }
 
         form.addEventListener('input', () => calculate(false));
         form.addEventListener('submit', event => {
             event.preventDefault();
             calculate(true);
+        });
+
+        presetButtons.forEach(button => button.addEventListener('click', () => {
+            prefixInput.value = button.dataset.prefix;
+            calculate(false);
+        }));
+
+        copyButton?.addEventListener('click', async () => {
+            if (result.hidden) return;
+            if (await copyText(buildResultText(result, 'Network / Subnet Calculator'))) {
+                flashCopyLabel(copyButton);
+            }
         });
     }
 

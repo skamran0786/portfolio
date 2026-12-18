@@ -412,6 +412,7 @@ button {
     font-family: var(--font-heading);
     font-weight: 800;
     letter-spacing: -0.055em;
+    word-spacing: 0.05em;
 }
 
 .hero h1 {
@@ -865,6 +866,33 @@ button {
     gap: 4px 28px;
 }
 
+.project-brief {
+    display: grid;
+    gap: 10px;
+    margin: 0 0 18px;
+}
+
+.project-brief > div {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 16px;
+}
+
+.project-brief dt {
+    padding-top: 2px;
+    color: var(--accent-strong);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.project-brief dd {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.94rem;
+}
+
 .experience-list {
     max-width: 900px;
     margin-left: auto;
@@ -933,6 +961,26 @@ button {
     margin: 0 0 24px;
     color: var(--muted);
     font-size: 0.9rem;
+}
+
+.contact-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0 0 22px;
+    padding: 12px 14px;
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-sm);
+    background: var(--accent-soft);
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.contact-note i {
+    margin-top: 3px;
+    color: var(--accent-strong);
 }
 
 .contact-method {
@@ -1075,6 +1123,31 @@ button {
 
 .dark-mode .form-status[data-state="error"] {
     color: #ff8a80;
+}
+
+.field-error {
+    margin: 0;
+    color: #b42318;
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.field-error[hidden] {
+    display: none;
+}
+
+.dark-mode .field-error {
+    color: #ff8a80;
+}
+
+.form-group input[aria-invalid="true"],
+.form-group textarea[aria-invalid="true"] {
+    border-color: #b42318;
+}
+
+.dark-mode .form-group input[aria-invalid="true"],
+.dark-mode .form-group textarea[aria-invalid="true"] {
+    border-color: #ff8a80;
 }
 
 .submit-button:disabled {
@@ -1279,6 +1352,20 @@ button {
 
     .container {
         width: min(calc(100% - 40px), var(--content-width));
+    }
+
+    .header-inner {
+        gap: 14px;
+    }
+
+    .brand {
+        flex: 0 1 auto;
+        min-width: 0;
+        line-height: 1.2;
+    }
+
+    .brand span {
+        min-width: 0;
     }
 
     .section-shell {
@@ -1495,6 +1582,11 @@ button {
         padding-block: 26px;
     }
 
+    .project-brief > div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 3px;
+    }
+
     .experience-item {
         grid-template-columns: minmax(0, 1fr);
         gap: 8px;
@@ -1541,7 +1633,7 @@ button {
 
     .brand {
         gap: 7px;
-        font-size: 0.98rem;
+        font-size: 0.8rem;
     }
 
     .brand img {
@@ -1698,6 +1790,65 @@ button {
     color: var(--muted);
     font-size: 0.74rem;
     line-height: 1.5;
+}
+
+.tool-presets {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.tool-presets-label {
+    margin-right: 2px;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.preset-button {
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color var(--ease), background-color var(--ease), color var(--ease);
+}
+
+.preset-button:hover {
+    border-color: var(--accent);
+    color: var(--accent-strong);
+}
+
+.copy-button {
+    align-self: flex-start;
+    margin-top: 16px;
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color var(--ease), background-color var(--ease), color var(--ease);
+}
+
+.copy-button:hover {
+    border-color: var(--accent);
+    color: var(--accent-strong);
+}
+
+.copy-button[hidden] {
+    display: none;
 }
 
 .tool-form .button {
