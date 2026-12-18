@@ -1,81 +1,129 @@
-# Mohd Kamran Siddiquee
+# Mohd Kamran Siddiquee — Portfolio
 
-**IT Support | CCTV & Networking | Web Development**
+**IT Support · CCTV & Networking · Front-End Web Development**
 
-I’m an IT support professional and web developer based in Mumbai, Maharashtra, India. I work on computer and Windows troubleshooting, basic networking, CCTV/DVR/NVR configuration, and responsive website development.
+A personal portfolio website showcasing my technical support interests, practical IT capabilities, web projects, and browser-based tools.
 
-- **Portfolio:** [mohdkamransiddique.vercel.app](https://mohdkamransiddique.vercel.app/)
-- **Location:** Mumbai, Maharashtra, India
-- **Open to:** IT support opportunities, technical support work, web projects, and collaboration
+<p align="center">
+  <a href="https://mohdkamransiddique.vercel.app/">
+    <img src="https://mohdkamransiddique.vercel.app/og-social.png" alt="Mohd Kamran Siddiquee portfolio preview" width="720">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://mohdkamransiddique.vercel.app/">Live Portfolio</a> ·
+  <a href="https://github.com/skamran0786">GitHub Profile</a> ·
+  <a href="https://www.linkedin.com/in/mohd-kamran-siddiquee">LinkedIn</a>
+</p>
 
 ---
 
 ## About
 
-I enjoy solving practical technical problems and building useful digital tools. My work and learning span IT support, computer hardware and software, LAN/IP configuration, CCTV systems, and front-end web development.
+I’m Mohd Kamran Siddiquee, based in Mumbai, Maharashtra, India. My work and learning focus on practical IT support, Windows and computer troubleshooting, LAN/IP configuration, CCTV systems, and responsive website development.
 
-This repository contains the source code for my personal portfolio website.
+I use this portfolio to present selected projects, technical capabilities, and interactive tools in one place.
 
-## Technical Skills
+## What’s inside
 
-| Area | Skills |
+- **Responsive portfolio:** layouts for desktop, tablet, and mobile screens.
+- **Light and dark themes:** theme preference is remembered in the browser.
+- **Interactive CCTV Storage Calculator:** estimates storage requirements from camera count, bitrate, recording hours, and retention period.
+- **IPv4 Subnet Calculator:** calculates subnet details such as network address, broadcast address, and usable host range.
+- **Project showcase:** summaries and links to selected web projects.
+- **Contact form:** form submission is handled through Web3Forms.
+
+## Skills & tools
+
+| Area | Technologies and capabilities |
 |---|---|
-| IT Support | Windows setup, software installation, driver configuration, system maintenance, troubleshooting |
-| Computer Hardware | PC hardware troubleshooting and upgrades |
-| Networking | LAN setup, router configuration, IPv4/IP configuration, network troubleshooting |
-| CCTV & Security | CCTV installation support, IP camera configuration, DVR/NVR setup, remote monitoring |
-| Web Development | HTML5, CSS3, JavaScript, responsive design |
+| IT support | Windows setup, software installation, driver configuration, system maintenance, troubleshooting |
+| Computer hardware | PC hardware troubleshooting and upgrades |
+| Networking | LAN setup, router configuration, IPv4 configuration, network troubleshooting |
+| CCTV & security | CCTV installation support, IP camera configuration, DVR/NVR setup, remote monitoring |
+| Front-end development | HTML5, CSS3, JavaScript, responsive layouts |
 | WordPress | Setup, theme customization, plugin configuration, basic SEO, maintenance |
-| Tools | Git, GitHub, VS Code, Netlify, Web3Forms, Microsoft Office |
+| Development tools | Git, GitHub, Visual Studio Code, Netlify, Web3Forms |
 
-## Featured Projects
+## Featured projects
 
-### 1. Personal Portfolio Website
-A responsive website presenting my technical skills, services, projects, and contact information.
+### 1. QuoteFlow — Quotation & Invoice Generator
 
-- **Built with:** HTML, CSS, JavaScript
-- **Live website:** [Open portfolio](https://mohdkamransiddique.vercel.app/)
-- **Source code:** [This repository](https://github.com/skamran0786/portfolio)
+A browser-based tool for service businesses to create consistent quotations and invoices, switch GST on or off, choose templates, and export documents as PDFs.
 
-### 2. SecureView Solutions
-A business website concept for CCTV, networking, and IT support services.
+- **Stack:** HTML5, CSS3, JavaScript
+- **Project type:** Web application
 
-- **Built with:** HTML, CSS, JavaScript
-- **Live concept:** [secureviewsolutions.netlify.app](https://secureviewsolutions.netlify.app/)
+### 2. SecureView Solutions — Business Website
+
+A live website presenting CCTV, biometric and access control, networking, and IT support services.
+
+- **Stack:** HTML5, CSS3, JavaScript, Cloudflare
+- **Live website:** [secureviewsolutions.in](https://secureviewsolutions.in/)
 
 ### 3. Smart Expense Tracker
-A responsive personal-finance dashboard for tracking cash flow, category budgets, savings goals, and exports. The portfolio describes browser-local data storage.
 
-- **Built with:** React, TypeScript, Vite, Recharts, CSS
+A responsive personal-finance dashboard for reviewing monthly cash flow, category budgets, savings goals, and data exports. Data is stored locally in the browser.
+
+- **Stack:** React, TypeScript, Vite, Recharts, CSS
 - **Source code:** [GitHub repository](https://github.com/skamran0786/smart-expense-tracker)
 
 ### 4. Minnat Vigour GYM Website
+
 A responsive front-end website demo with fitness information, membership calls to action, and contact links.
 
-- **Built with:** HTML5, CSS3, JavaScript, Tailwind CSS, AOS, Lucide
+- **Stack:** HTML5, CSS3, JavaScript, Tailwind CSS, AOS, Lucide
 - **Live demo:** [Open website](https://gym-web-kappa-eight.vercel.app/)
 - **Source code:** [GitHub repository](https://github.com/skamran0786/GYM-WEB)
 
-## Interactive Tools in This Portfolio
+## Run locally
 
-- **CCTV Storage Calculator:** Estimates recording storage requirements using camera count, bitrate, recording hours, and retention period.
-- **Network / Subnet Calculator:** Calculates IPv4 subnet details, including network address, broadcast address, and usable host range.
+This repository is a static HTML, CSS, and JavaScript website. No package installation or build step is required.
 
-## Experience & Practice
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/skamran0786/portfolio.git
+   ```
+2. Open the project folder:
+   ```bash
+   cd portfolio
+   ```
+3. Open `index.html` in your browser, or use the **Live Server** extension in Visual Studio Code.
 
-- **Business Associate — Altruist Technologies Pvt. Ltd., Navi Mumbai:** Apprenticeship experience in a professional workplace, developing communication, process-handling, and customer-interaction skills.
-- **Independent technical practice:** Website development, WordPress, IT troubleshooting, CCTV systems, networking, and digital projects.
+## Project structure
+
+```text
+portfolio/
+├── assets/
+│   └── fontawesome/    # Local Font Awesome font assets and license
+├── index.html          # Page structure and content
+├── style.css           # Layout, responsive styles, themes
+├── script.js           # Navigation, theme, calculators, form behavior
+├── logo.svg            # Site logo and favicon
+├── og-social.png       # Social sharing preview image
+├── robots.txt          # Crawler directives
+├── sitemap.xml         # Sitemap
+├── vercel.json         # Vercel configuration
+└── README.md
+```
+
+## Experience & practical work
+
+- **Business Associate Apprentice — Altruist Technologies Pvt. Ltd., Navi Mumbai:** customer support calls, process handling, and communication in a professional environment.
+- **Independent technical practice:** website development, WordPress, IT troubleshooting, CCTV systems, networking, and personal web projects.
 
 ## Contact
 
-I’m open to IT support and technical support opportunities, freelance website projects, and relevant collaborations.
+I’m open to IT support and technical support opportunities, website projects, freelance work, and relevant collaborations.
 
 - **Email:** [skamran0786@yahoo.com](mailto:skamran0786@yahoo.com)
-- **Phone:** [+91 9136729371](tel:+919136729371)
+- **Phone / WhatsApp:** [+91 9136729371](https://wa.me/919136729371)
 - **LinkedIn:** [Mohd Kamran Siddiquee](https://www.linkedin.com/in/mohd-kamran-siddiquee)
 - **GitHub:** [skamran0786](https://github.com/skamran0786)
 - **Instagram:** [@skamran0786](https://www.instagram.com/skamran0786/)
 
 ---
 
-*Thanks for visiting my portfolio repository.*
+<p align="center">
+  <i>Built with HTML, CSS, and JavaScript.</i>
+</p>
