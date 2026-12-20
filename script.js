@@ -275,6 +275,37 @@
         });
     }
 
+    function initializeToolTabs() {
+        const tablist = document.querySelector('.tool-tabs');
+        if (!tablist) return;
+
+        const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+        if (!tabs.length) return;
+
+        const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+
+        function selectTab(index) {
+            tabs.forEach((tab, i) => {
+                const isActive = i === index;
+                tab.setAttribute('aria-selected', String(isActive));
+                tab.tabIndex = isActive ? 0 : -1;
+                if (panels[i]) panels[i].hidden = !isActive;
+            });
+        }
+
+        tabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => selectTab(index));
+            tab.addEventListener('keydown', event => {
+                const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+                if (!step) return;
+                event.preventDefault();
+                const next = (index + step + tabs.length) % tabs.length;
+                selectTab(next);
+                tabs[next].focus();
+            });
+        });
+    }
+
     function initializeCctvCalculator() {
         const form = document.getElementById('cctv-form');
         const result = document.getElementById('cctv-result');
@@ -534,6 +565,7 @@
     initializeNavigation();
     initializeReveals();
     initializeContactForm();
+    initializeToolTabs();
     initializeCctvCalculator();
     initializeSubnetCalculator();
 })();

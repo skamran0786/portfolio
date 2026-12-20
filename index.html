@@ -35,12 +35,12 @@
             if (themeColor) themeColor.setAttribute('content', isDark ? '#121820' : '#ffffff');
         })();
     </script>
-    <link rel="stylesheet" href="style.css?v=20261218c">
+    <link rel="stylesheet" href="style.css?v=20261218d">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
-    <script src="script.js?v=20261218c" defer></script>
+    <script src="script.js?v=20261218d" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -170,7 +170,11 @@
                     <p>Two small tools I use to plan real IT and networking work. Enter your values — everything is calculated in your browser.</p>
                 </div>
                 <div class="tools-grid" data-reveal>
-                    <article class="tool-card" aria-labelledby="cctv-tool-title">
+                    <div class="tool-tabs" role="tablist" aria-label="Interactive tools">
+                        <button class="tool-tab" type="button" role="tab" id="tab-cctv" aria-selected="true" aria-controls="panel-cctv">CCTV Storage Calculator</button>
+                        <button class="tool-tab" type="button" role="tab" id="tab-subnet" aria-selected="false" aria-controls="panel-subnet" tabindex="-1">Subnet Calculator</button>
+                    </div>
+                    <article class="tool-card" role="tabpanel" id="panel-cctv" aria-labelledby="tab-cctv" tabindex="0">
                         <div class="tool-head">
                             <span class="tool-icon"><i class="fas fa-video" aria-hidden="true"></i></span>
                             <div>
@@ -231,7 +235,7 @@
                         </form>
                     </article>
 
-                    <article class="tool-card" aria-labelledby="subnet-tool-title">
+                    <article class="tool-card" role="tabpanel" id="panel-subnet" aria-labelledby="tab-subnet" tabindex="0" hidden>
                         <div class="tool-head">
                             <span class="tool-icon"><i class="fas fa-network-wired" aria-hidden="true"></i></span>
                             <div>
